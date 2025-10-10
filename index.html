@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="transition-colors duration-100">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gregory Cardoso - Portfólio</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <!-- CSS custom -->
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans dark:bg-gray-900 dark:text-gray-100 transition-colors duration-100">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-100 dark:bg-gray-900 shadow p-4 fixed w-full z-10 transition-colors duration-100">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+            <!-- Logo -->
+            <div class="flex items-center space-x-4">
+                <a href="#" class="font-bold text-xl text-teal-600 dark:text-teal-500">Gregory Cardoso</a>
+            </div>
+
+            <!-- Desktop Links + Toggle -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#sobre" class="hover:text-teal-500 dark:hover:text-teal-300">Sobre</a>
+                <a href="#habilidades" class="hover:text-teal-500 dark:hover:text-teal-300">Habilidades</a>
+                <a href="#projetos" class="hover:text-teal-500 dark:hover:text-teal-300">Projetos</a>
+                <a href="#contato" class="hover:text-teal-500 dark:hover:text-teal-300">Contato</a>
+
+                <!-- Desktop Theme Toggle -->
+                <button id="toggle-theme" aria-label="Alternar tema" type="button" class="relative w-16 h-9 flex items-center bg-gradient-to-r from-yellow-200 via-gray-300 to-blue-300 
+               dark:from-gray-700 dark:via-gray-900 dark:to-indigo-900 rounded-full px-1 transition-colors duration-300 
+               focus:outline-none shadow-lg">
+                    <span id="theme-switch" class="absolute left-1 top-1 w-7 h-7 flex items-center justify-center text-2xl 
+                 bg-white dark:bg-gray-900 rounded-full shadow-lg transition-all duration-300">
+                        <span id="theme-icon">☀️</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Mobile Theme Toggle + Hamburguer -->
+            <div class="md:hidden flex items-center space-x-3">
+                <!-- Botão Tema (mobile) -->
+                <button id="toggle-theme-mobile" aria-label="Alternar tema" type="button" class="relative w-14 h-8 flex items-center bg-gradient-to-r from-yellow-200 via-gray-300 to-blue-300 
+               dark:from-gray-700 dark:via-gray-900 dark:to-indigo-900 rounded-full px-1 transition-colors duration-300 
+               focus:outline-none shadow-lg overflow-hidden">
+                    <span id="theme-switch-mobile" class="absolute left-1 top-1 w-6 h-6 flex items-center justify-center text-lg 
+                 bg-white dark:bg-gray-900 rounded-full shadow-md transition-all duration-300">
+                        <span id="theme-icon-mobile">☀️</span>
+                    </span>
+                </button>
+
+                <!-- Botão Hamburguer animado -->
+                <button id="mobile-menu-button"
+                    class="relative w-8 h-6 flex flex-col justify-between items-center group focus:outline-none">
+                    <span
+                        class="block w-full h-[3px] bg-gray-800 dark:bg-gray-100 rounded transition-all duration-300 group-[.open]:rotate-45 group-[.open]:translate-y-[9px]"></span>
+                    <span
+                        class="block w-full h-[3px] bg-gray-800 dark:bg-gray-100 rounded transition-all duration-300 group-[.open]:opacity-0"></span>
+                    <span
+                        class="block w-full h-[3px] bg-gray-800 dark:bg-gray-100 rounded transition-all duration-300 group-[.open]:-rotate-45 group-[.open]:-translate-y-[9px]"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden flex flex-col items-center mt-3 text-center 
+    bg-white/90 dark:bg-gray-900/90 backdrop-blur-md rounded-xl shadow-lg divide-y divide-gray-300 dark:divide-gray-700">
+
+            <a href="#sobre" class="relative w-full py-3 text-gray-800 dark:text-gray-100 font-medium 
+        transition-colors duration-300 hover:text-teal-500 dark:hover:text-teal-400">
+                Sobre
+            </a>
+
+            <a href="#habilidades" class="relative w-full py-3 text-gray-800 dark:text-gray-100 font-medium 
+        transition-colors duration-300 hover:text-teal-500 dark:hover:text-teal-400">
+                Habilidades
+            </a>
+
+            <a href="#projetos" class="relative w-full py-3 text-gray-800 dark:text-gray-100 font-medium 
+        transition-colors duration-300 hover:text-teal-500 dark:hover:text-teal-400">
+                Projetos
+            </a>
+
+            <a href="#contato" class="relative w-full py-3 text-gray-800 dark:text-gray-100 font-medium 
+        transition-colors duration-300 hover:text-teal-500 dark:hover:text-teal-400">
+                Contato
+            </a>
+        </div>
+    </nav>
+
+
+
+    <main class="pt-24">
+
+        <!-- SOBRE -->
+        <section id="sobre" class="py-16 bg-gray-100 dark:bg-gray-900 transition-colors duration-100">
+            <div
+                class="max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between px-6 md:px-12 gap-10">
+
+                <!-- LADO ESQUERDO: FOTO, NOME E BOTÕES -->
+                <div class="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left">
+                    <img src="/images/gregory.jpg" alt="Minha foto"
+                        class="w-64 h-64  border-4 border-teal-600 dark:border-teal-500 shadow-md">
+                    <h1 class="text-3xl font-bold mt-4">Gregory Cardoso</h1>
+
+                    <!-- Botões -->
+                    <div class="flex items-center justify-center md:justify-start gap-3 mt-5 flex-wrap">
+                        <!-- Currículo -->
+                        <a href="https://raw.githubusercontent.com/Toddyqueiroz/Meu-Portifolio/main/curriculo.pdf" download
+                            class="bg-teal-600 text-white py-2 px-5 rounded-md hover:bg-teal-500 transition flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Baixar Currículo</span>
+                        </a>
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/5521967469138" target="_blank"
+                            class="bg-green-500 hover:bg-green-400 text-white p-3 rounded-md flex items-center justify-center w-10 h-10 shadow-sm transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/gregoryqueirozcardoso/" target="_blank"
+                            class="bg-[#0A66C2] hover:bg-[#0C77E0] text-white p-3 rounded-md flex items-center justify-center w-10 h-10 shadow-sm transition">
+                            <i class="fa-brands fa-linkedin-in text-xl"></i>
+                        </a>
+                        <!-- GitHub -->
+                        <a href="https://github.com/Toddyqueiroz" target="_blank"
+                            class="bg-gray-800 hover:bg-gray-700 text-white p-3 rounded-md flex items-center justify-center w-10 h-10 shadow-sm transition">
+                            <i class="fa-brands fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- LADO DIREITO: TEXTO -->
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <p class="text-lg leading-relaxed">
+                        Sou um desenvolvedor curioso e determinado, sempre buscando entender como as coisas
+                        funcionam
+                        por dentro.
+                        Gosto de resolver problemas de forma prática e criar soluções que realmente facilitam a vida
+                        das
+                        pessoas.
+                        Tenho foco em código limpo, aprendizado constante e entregas bem feitas. Cada projeto é um
+                        novo
+                        desafio
+                        que me faz evoluir e me motiva a ir além.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HABILIDADES -->
+        <section id="habilidades" class="py-16 bg-white dark:bg-gray-800 transition-colors duration-100">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-semibold mb-8 text-center text-gray-800 dark:text-white">Habilidades</h2>
+
+                <!-- Botões Hard / Soft -->
+                <div class="flex justify-center mb-8 gap-4">
+                    <button id="btn-hard"
+                        class="px-6 py-2 rounded-full font-semibold bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow hover:bg-gray-300 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        type="button">Hard Skills</button>
+                    <button id="btn-soft"
+                        class="px-6 py-2 rounded-full font-semibold bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow hover:bg-gray-300 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        type="button" aria-selected="false">Soft Skills</button>
+                </div>
+
+                <!-- Hard Skills -->
+                <div id="hard-skills-list">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+                        <!-- Frontend Column -->
+                        <div class="sm:pr-6">
+                            <h3 class="text-xl font-bold text-teal-600 dark:text-teal-400 mb-4 text-center">Frontend
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                                        alt="HTML5" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                                        alt="CSS3" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                                        alt="JavaScript" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                                        alt="Tailwind CSS" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+                                        alt="Next.js" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Backend Column -->
+                        <div class="sm:px-6 sm:border-l sm:border-gray-200 sm:dark:border-gray-700">
+                            <h3 class="text-xl font-bold text-teal-600 dark:text-teal-400 mb-4 text-center">Backend
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                                        alt="Java" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
+                                        alt="PHP" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                                        alt="Python" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                                        alt="MySQL" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+                                        alt="MongoDB" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg"
+                                        alt="Redis" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+                                        alt="Node.js" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+                                        alt="TypeScript" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tools Column -->
+                        <div class="sm:pl-6 sm:border-l sm:border-gray-200 sm:dark:border-gray-700">
+                            <h3 class="text-xl font-bold text-teal-600 dark:text-teal-400 mb-4 text-center">
+                                Ferramentas
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+                                        alt="Docker" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                                        alt="GitHub" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg"
+                                        alt="Linux" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg"
+                                        alt="Firebase" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-between gap-8">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg"
+                                        alt="Vercel" class="w-10 h-10" />
+                                    <div class="flex space-x-1">{pontinhos}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div id="soft-skills-list" class="hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div
+                            class="flex flex-col items-center text-center p-4 rounded-lg bg-white dark:bg-gray-800 shadow">
+                            <span class="text-3xl mb-2">🧩</span>
+                            <span class="font-bold mb-1">Resolução de problemas
+                                <span class="text-sm text-gray-600 dark:text-gray-300">Capacidade de identificar
+                                    obstáculos e encontrar soluções práticas e eficientes. Decisões assertivas em
+                                    situações desafiadoras.</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center p-4 rounded-lg bg-white dark:bg-gray-800 shadow">
+                            <span class="text-3xl mb-2">💬</span> <span class="font-bold mb-1">Comunicação</span>
+                            <span class="text-sm text-gray-600 dark:text-gray-300">Transmito ideias de forma clara e
+                                persuasiva, promovendo diálogo construtivo e alinhando equipes e
+                                stakeholders.</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center p-4 rounded-lg bg-white dark:bg-gray-800 shadow">
+                            <span class="text-3xl mb-2">🤝</span> <span class="font-bold mb-1">Trabalho em
+                                equipe</span>
+                            <span class="text-sm text-gray-600 dark:text-gray-300">Colaboração ativa, motivando
+                                colegas
+                                e contribuindo para metas comuns, adaptando-se ao estilo dos outros.</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center p-4 rounded-lg bg-white dark:bg-gray-800 shadow">
+                            <span class="text-3xl mb-2">🔄</span> <span class="font-bold mb-1">Adaptabilidade</span>
+                            <span class="text-sm text-gray-600 dark:text-gray-300">Flexibilidade para lidar com
+                                mudanças, aprender rápido e manter produtividade diante de imprevistos.</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center p-4 rounded-lg bg-white dark:bg-gray-800 shadow">
+                            <span class="text-3xl mb-2">🔍</span> <span class="font-bold mb-1">Atenção aos
+                                detalhes</span> <span class="text-sm text-gray-600 dark:text-gray-300">Cuidado com
+                                precisão e qualidade, revisando processos para garantir excelência e evitar
+                                erros.</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center p-4 rounded-lg bg-white dark:bg-gray-800 shadow">
+                            <span class="text-3xl mb-2">⏰</span> <span class="font-bold mb-1">Gestão de tempo</span>
+                            <span class="text-sm text-gray-600 dark:text-gray-300">Organização para priorizar
+                                tarefas,
+                                cumprir prazos e equilibrar múltiplos projetos com eficiência.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- PROJETOS -->
+        <div class="h-1 w-full bg-teal-600 dark:bg-teal-500 m-0 p-0 rounded-none"></div>
+        <section id="projetos" class="py-16 bg-gray-100 dark:bg-gray-900 transition-colors duration-100">
+            <h2 class="text-3xl font-semibold mb-8 text-center text-gray-800 dark:text-white">
+                Projetos
+            </h2>
+            <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded shadow hover:shadow-lg transition w-80 max-w-sm">
+                    <h3 class="font-bold text-xl mb-2">Meu Portfólio <span
+                            class="text-teal-600 dark:text-teal-500 text-sm font-normal">V1.0.0</span></h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Portfólio pessoal mostrando meus projetos,
+                        habilidades e experiências.</p>
+                    <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 mb-2 text-sm">
+                        <li>Seção de projetos com links para GitHub</li>
+                        <li>Resumo das minhas habilidades técnicas</li>
+                        <li>Design responsivo para mobile e desktop</li>
+                        <li>Dark mode integrado</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mb-2">Tecnologias utilizadas: HTML, CSS, JavaScript, Tailwind CSS
+                    </p>
+                    <a href="https://github.com/Toddyqueiroz/Meu-Portifolio" target="_blank"
+                        class="text-teal-600 dark:text-teal-500 hover:underline">Ver mais no GitHub...</a>
+                </div>
+
+                <!-- Proximos projetos -->
+                 
+            </div>
+        </section>
+
+
+        <!-- CONTATO -->
+        <section id="contato" class="py-16 bg-gray-100 dark:bg-gray-900 text-center transition-colors duration-100">
+            <h2 class="text-3xl font-semibold mb-8">Contato</h2>
+
+            <div class="p-6 border rounded shadow max-w-xl mx-auto bg-white dark:bg-gray-800 dark:border-teal-500">
+                <form id="contactForm" novalidate class="flex flex-col gap-4 w-full max-w-xl mx-auto">
+
+                    <!-- Nome -->
+                    <input type="text" name="name" id="name" placeholder="Seu nome"
+                        class="border-teal-500 p-3 border rounded focus:outline-none focus:ring-2 focus:ring-teal-500 dark:bg-gray-900 dark:border-teal-500">
+                    <span class="text-red-500 text-sm hide" id="name-error">Nome inválido.</span>
+
+                    <!-- Email -->
+                    <input type="email" name="email" id="email" placeholder="Seu email"
+                        class="border-teal-500 p-3 border rounded focus:outline-none focus:ring-2 focus:ring-teal-500 dark:bg-gray-900 dark:border-teal-500">
+                    <span class="text-red-500 text-sm hide" id="email-error">Email inválido.</span>
+
+                    <!-- Mensagem --> <textarea name="message" id="message" rows="5" placeholder="Mensagem"
+                        class="border-teal-500 p-3 border rounded focus:outline-none focus:ring-2 focus:ring-teal-500 dark:bg-gray-900 dark:border-teal-500"></textarea>
+                    <span class="text-red-500 text-sm hide" id="message-error">Mensagem inválida.</span>
+
+                    <button type="submit" id="submitBtn"
+                        class="bg-teal-600 text-white font-semibold py-3 px-4 rounded hover:bg-teal-500 transition">Enviar</button>
+
+                    <p id="formError" class="text-red-500 text-sm mt-1 hide">Existem campos com erro, corrija antes de
+                        enviar.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Modal de sucesso -->
+        <div id="successModal"
+            class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded shadow text-center max-w-sm w-full">
+                <p class="text-green-600 font-semibold mb-4">Mensagem enviada com sucesso!</p>
+                <button id="closeModal"
+                    class="bg-teal-600 text-white px-4 py-2 rounded hover:bg-teal-500 transition">OK</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+        class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-100 py-8 border-t border-gray-200 dark:border-gray-700">
+        <div class="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+
+            <!-- Texto -->
+            <div class="text-center md:text-left">
+                <p>© 2025 Gregory Cardoso – Todos os direitos reservados.</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Desenvolvido usando HTML5, Tailwind CSS e
+                    JavaScript</p>
+            </div>
+
+            <!-- Redes sociais -->
+            <div class="flex items-center gap-4">
+                <a href="https://www.linkedin.com/in/gregoryqueirozcardoso" target="_blank"
+                    class="bg-[#0A66C2] hover:bg-[#0C77E0] text-white p-3 rounded-md flex items-center justify-center w-10 h-10 shadow-sm transition">
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="https://github.com/Toddyqueiroz" target="_blank"
+                    class="bg-gray-800 hover:bg-gray-700 text-white p-3 rounded-md flex items-center justify-center w-10 h-10 shadow-sm transition">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="https://wa.me/5521967469138" target="_blank"
+                    class="bg-green-500 hover:bg-green-400 text-white p-3 rounded-md flex items-center justify-center w-10 h-10 shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/form.js"></script>
+
+    <script>
+        // Alternância entre hard e soft skills
+        const btnHard = document.getElementById('btn-hard');
+        const btnSoft = document.getElementById('btn-soft');
+        const hardList = document.getElementById('hard-skills-list');
+        const softList = document.getElementById('soft-skills-list');
+
+        // Estado inicial: Hard Skills selecionado
+        btnHard.classList.add('bg-teal-600', 'text-white');
+        btnHard.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-100');
+        btnSoft.classList.remove('bg-teal-600', 'text-white');
+        btnSoft.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-100');
+        hardList.classList.remove('hidden');
+        softList.classList.add('hidden');
+
+        btnHard.addEventListener('click', function () {
+            btnHard.classList.add('bg-teal-600', 'text-white');
+            btnHard.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-100');
+            btnSoft.classList.remove('bg-teal-600', 'text-white');
+            btnSoft.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-100');
+            hardList.classList.remove('hidden');
+            softList.classList.add('hidden');
+        });
+        btnSoft.addEventListener('click', function () {
+            btnSoft.classList.add('bg-teal-600', 'text-white');
+            btnSoft.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-100');
+            btnHard.classList.remove('bg-teal-600', 'text-white');
+            btnHard.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-100');
+            softList.classList.remove('hidden');
+            hardList.classList.add('hidden');
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+/* Reset básico */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  scroll-behavior: auto; /* evita conflito com scroll JS */
+  font-family: 'Inter', sans-serif;
+  background-color: #f3f4f6; /* Tailwind bg-gray-100 */
+  color: #1f2937; /* Tailwind text-gray-800 */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+
+/* menu hamburger */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.hide { display: none; }
+
+ 
+.input-error {
+    border-color: #f87171 !important; /* Tailwind red-500 */
+}
