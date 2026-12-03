@@ -91,6 +91,10 @@ form.addEventListener("submit", async (e) => {
     formData.append("email", emailInput.value.trim());
     formData.append("message", messageInput.value.trim());
 
+    // evita envios duplicados enquanto espera a resposta
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando...";
+
     try {
         const response = await fetch("https://formspree.io/f/xjkaoewd", {
             method: "POST",
@@ -117,9 +121,14 @@ form.addEventListener("submit", async (e) => {
             // Resetar botão
             submitBtn.classList.remove("bg-gray-400", "cursor-not-allowed", "opacity-50");
             submitBtn.classList.add("bg-teal-600");
+        } else {
+            alert("Não foi possível enviar a mensagem. Tente novamente mais tarde ou fale comigo pelo WhatsApp/LinkedIn.");
         }
     } catch (error) {
         alert("Erro de rede. Tente novamente.");
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar";
     }
 });
 
